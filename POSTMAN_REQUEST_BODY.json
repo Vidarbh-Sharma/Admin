@@ -1,0 +1,13 @@
+{
+    "name": "Buzz",
+    "industry": "Finance",
+    "company_size": "11-50 employees",
+    "founded_year": 2002,
+    "website": "http://ex.com",
+    "phone": "+918650990512",
+    "city": "Chandok",
+    "description": "Testing company profile API integration with ByteBuzz HRMS",
+    "social_links": {
+        "linkedin": "https://linkedin.com/company/buzz"
+    }
+}

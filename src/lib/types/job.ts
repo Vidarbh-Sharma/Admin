@@ -1,58 +1,82 @@
-export type JobStatus = 'Active Now' | 'Job Closed' | 'Under Review' | 'Rejected' | 'Shortlisted';
-export type ApplicationStatus = 'Applied' | 'Under Review' | 'Interview' | 'Offer' | 'Rejected';
-export type WorkMode = 'Onsite' | 'Hybrid' | 'Remote';
-export type EmploymentType = 'Full Time' | 'Part Time' | 'Contract' | 'Freelance';
+export type JobStatus = 'draft' | 'published' | 'paused' | 'expired'
+export type JobType = 'full-time' | 'part-time' | 'contract' | 'internship' | 'freelance'
+export type ExperienceLevel = 'entry_level' | 'mid_level' | 'senior_level' | 'lead_level'
 
 export interface Job {
-  id: number;
-  title: string;
-  company: string;
-  company_name?: string;
-  location: string;
-  experience: number;
-  employment_type?: string;
-  skills: string[];
-  description: string;
-  responsibilities: string[];
-  postedAt: string;
-  posted_at?: string;
-  workMode: WorkMode;
-  work_mode?: string;
-  logoUrl?: string;
-  logo_url?: string;
-  job_min_salary?: number;
-  job_max_salary?: number;
-  job_min_exp?: number;
-  job_max_exp?: number;
+  id: number
+  title: string
+  description: string
+  company: number | string
+  job_type: JobType
+  experience_level: ExperienceLevel
+  location: string
+  is_remote?: boolean
+  salary_min?: number
+  salary_max?: number
+  currency?: string
+  required_skills?: string[]
+  qualifications?: string
+  status: JobStatus
+  published_at?: string
+  expires_at?: string
+  views_count: number
+  applications_count: number
+  posted_by: number
+  created_at: string
+  updated_at: string
 }
+
+export interface JobCreatePayload {
+  title: string
+  description: string
+  company: number | string
+  job_type: JobType
+  location: string
+  is_remote?: boolean
+  salary_min?: number
+  salary_max?: number
+  currency?: string
+  experience_level: ExperienceLevel
+  required_skills?: string[]
+  qualifications?: string
+  status?: JobStatus
+  published_at?: string
+  expires_at?: string
+}
+
+export interface JobUpdatePayload extends Partial<JobCreatePayload> { }
+
+export type ApplicationStatus = 'applied' | 'reviewed' | 'shortlisted' | 'rejected' | 'accepted'
 
 export interface Application {
-  id: number;
-  jobId: number;
-  job?: number;
-  job_id?: number;
-  jobTitle: string;
-  job_title?: string;
-  company: string;
-  company_name?: string;
-  appliedDate: string;
-  applied_at?: string;
-  updated_at?: string;
-  status: ApplicationStatus;
+  id: number
+  job: number
+  candidate: number
+  status: ApplicationStatus
+  applied_at: string
+  cover_letter?: string
+  resume_file?: string
+  employer_notes?: string
+  interview_date?: string
+  interview_notes?: string
+  offer_letter?: string
+  rating?: number
+  created_at: string
+  updated_at: string
 }
 
-export interface SavedJob {
-  id: number;
-  jobId: number;
-  job_id?: number;
-  jobTitle: string;
-  title?: string;
-  company: string;
-  company_name?: string;
-  savedAt: string;
-  saved_at?: string;
-  location?: string;
-  employment_type?: string;
-  salary_currency?: string;
-  min_salary?: number;
+export interface ApplicationCreatePayload {
+  job: number | string
+  candidate: number | string
+  status?: ApplicationStatus
+  cover_letter?: string
+  resume_file?: File
+}
+
+export interface ApplicationUpdatePayload {
+  status?: ApplicationStatus
+  employer_notes?: string
+  interview_date?: string
+  interview_notes?: string
+  rating?: number
 }

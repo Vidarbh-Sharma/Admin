@@ -1,0 +1,10 @@
+Deleted folders: src/app/candidate, src/app/recruiter, src/app/admin
+Deleted files:
+src/app/candidate/my-applications/page.tsx
+src/app/candidate/dashboard/page.tsx
+src/app/candidate/jobs/page.tsx
+src/app/recruiter/jobs/page.tsx
+src/app/recruiter/dashboard/page.tsx
+src/app/recruiter/applications/page.tsx
+src/app/recruiter/applicants/[id]/page.tsx
+src/app/admin/dashboard/page.tsx
